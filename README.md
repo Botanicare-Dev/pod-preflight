@@ -5,6 +5,8 @@ A free remote [MCP](https://modelcontextprotocol.io) server that checks print-on
 **Live endpoint (Streamable HTTP):** `https://pod-preflight.vercel.app/mcp`
 Website: https://pod-preflight.vercel.app · Official registry name: `app.vercel.pod-preflight/pod-preflight`
 
+[![POD Preflight MCP connector](https://glama.ai/mcp/connectors/app.vercel.pod-preflight/pod-preflight/badges/score.svg)](https://glama.ai/mcp/connectors/app.vercel.pod-preflight/pod-preflight)
+
 ## What it does
 
 | Tool | Purpose |
