@@ -48,7 +48,7 @@ Images and text are processed in memory and never stored. The only thing kept is
 
 Empty until a program approves us and gives us a link. Set any of these env vars in Vercel (then redeploy):
 
-| Partner | Env var | Tracking link shown in results |
+| Partner | Env var | Tracking link |
 | --- | --- | --- |
 | Printful | `AFFILIATE_PRINTFUL_URL` | `https://pod-preflight.vercel.app/go/printful` |
 | Printify | `AFFILIATE_PRINTIFY_URL` | `https://pod-preflight.vercel.app/go/printify` |
@@ -56,7 +56,7 @@ Empty until a program approves us and gives us a link. Set any of these env vars
 | Creative Fabrica | `AFFILIATE_CREATIVE_FABRICA_URL` | `https://pod-preflight.vercel.app/go/creative_fabrica` |
 | Kittl | `AFFILIATE_KITTL_URL` | `https://pod-preflight.vercel.app/go/kittl` |
 
-Only valid `http(s)` URLs are used. When at least one is set, every successful tool result ends with a disclosure line followed by the configured partners' `/go/<partner>` links (also in `structuredContent.affiliate_links` and `affiliate_disclosure`). `/go/<partner>` 302-redirects to the affiliate link and counts `click:<partner>` in `/stats` (`byClick`). While all slots are empty, results are unchanged and `/go/<partner>` returns 404.
+Only valid `http(s)` URLs are used. Links are shown only in results of tools where the partner is a natural recommendation: `check_artwork` (Printful, Printify, Gelato, Creative Fabrica, Kittl) and `get_platform_specs` (Printful, Printify, Gelato). `print_size`, `etsy_fees` and `check_listing` never show links. When at least one fitting link is shown, it comes after a disclosure line (also in `structuredContent.affiliate_links` and `affiliate_disclosure`). `/go/<partner>` 302-redirects to the affiliate link and counts `click:<partner>` in `/stats` (`byClick`). While all slots are empty, results are unchanged and `/go/<partner>` returns 404.
 
 ## Deploy your own
 
