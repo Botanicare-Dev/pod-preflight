@@ -8,3 +8,4 @@ console.log(`POD Preflight usage ${s.from} to ${s.to} (UTC days, source: ${s.sou
 console.log(`Tool calls: ${s.totals.toolCalls} (errors ${s.totals.toolErrors}), sessions started: ${s.totals.sessionsStarted}`);
 console.log("By tool:", JSON.stringify(s.byTool));
 console.log("By client:", JSON.stringify(s.byClient));
+console.log("Affiliate clicks:", JSON.stringify(s.byClick || {}));

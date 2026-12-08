@@ -1,9 +1,9 @@
 import { readStats } from "../lib/usage.js";
 
 // Public endpoint. Returns only anonymous aggregate counts (tool calls per tool
-// per day, sessions per sanitized MCP client name). Never includes IPs, URLs,
+// per day, sessions per sanitized MCP client name, outbound clicks per link id). Never includes IPs, URLs,
 // listing text, file names, blob paths or error details from the store.
-const ALLOWED = new Set(["source", "from", "to", "totals", "byTool", "byClient", "byDay"]);
+const ALLOWED = new Set(["source", "from", "to", "totals", "byTool", "byClient", "byClick", "byDay"]);
 
 export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");

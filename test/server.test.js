@@ -126,7 +126,7 @@ test("stats endpoint returns only aggregate fields and generic errors", async ()
   await statsHandler({ method: "GET", url: "/stats?days=7&trace=secret-should-not-echo" }, res);
   assert.equal(res.statusCode, 200);
   const body = JSON.parse(res.body);
-  assert.deepEqual(Object.keys(body).sort(), ["byClient", "byDay", "byTool", "from", "source", "to", "totals"].sort());
+  assert.deepEqual(Object.keys(body).sort(), ["byClick", "byClient", "byDay", "byTool", "from", "source", "to", "totals"].sort());
   assert.ok(!JSON.stringify(body).includes("secret-should-not-echo"));
   assert.ok(!JSON.stringify(body).includes("BLOB_"));
   assert.equal(typeof body.totals.toolCalls, "number");

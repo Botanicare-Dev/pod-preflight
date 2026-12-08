@@ -2,7 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     { "source": "/mcp", "destination": "/api/mcp" },
-    { "source": "/stats", "destination": "/api/stats" }
+    { "source": "/stats", "destination": "/api/stats" },
+    { "source": "/go/:id", "destination": "/api/go?id=:id" }
   ],
   "headers": [
     { "source": "/(.*)", "headers": [{ "key": "X-Content-Type-Options", "value": "nosniff" }] },
