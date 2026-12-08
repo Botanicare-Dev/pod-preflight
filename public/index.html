@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>POD Preflight: free MCP server for print-on-demand artwork and listing checks</title>
+<meta name="description" content="Free remote MCP server for Claude, ChatGPT and Cursor that checks print-on-demand artwork and listings against Amazon Merch on Demand, Redbubble, Printful, TeePublic and Etsy rules before you upload.">
+<style>body{font:16px/1.55 system-ui,-apple-system,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;color:#1d1d1f}code,pre{background:#f3f3f5;border-radius:6px}code{padding:2px 5px}pre{padding:12px;overflow:auto}h1{font-size:28px;margin-bottom:4px}.sub{color:#555;margin-top:0}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e5e5e5;padding:6px 4px;text-align:left;vertical-align:top}small{color:#666}</style>
+</head><body>
+<h1>POD Preflight</h1>
+<p class="sub">A free MCP server that checks print-on-demand designs and listings before you upload them.</p>
+<p>Connect it to Claude, ChatGPT, Cursor or any MCP client, then ask things like <em>"Will this PNG pass on Merch on Demand and Redbubble?"</em> or <em>"Check my Merch listing before I publish."</em> No account and no API key.</p>
+<h2>Connect</h2>
+<p>Server URL (Streamable HTTP):</p>
+<pre>https://pod-preflight.vercel.app/mcp</pre>
+<p><b>Claude:</b> Settings → Connectors → Add custom connector → paste the URL.<br>
+<b>ChatGPT:</b> Settings → Apps &amp; Connectors → Advanced → Developer mode → Create → paste the URL (no authentication).<br>
+<b>Cursor</b> (<code>~/.cursor/mcp.json</code>) / <b>VS Code</b> / <b>Claude Code</b>:</p>
+<pre>{ "mcpServers": { "pod-preflight": { "url": "https://pod-preflight.vercel.app/mcp" } } }</pre>
+<pre>claude mcp add --transport http pod-preflight https://pod-preflight.vercel.app/mcp</pre>
+<h2>Tools</h2>
+<table>
+<tr><th>Tool</th><th>What it does</th></tr>
+<tr><td><code>check_artwork</code></td><td>Reads a PNG or JPEG from a public link (Google Drive and Dropbox share links work) and checks format, file size, pixel size per product, real transparency, white-box backgrounds, untrimmed margins, CMYK and bit depth for Merch on Demand, Redbubble, Printful and TeePublic.</td></tr>
+<tr><td><code>check_listing</code></td><td>Screens Merch on Demand and Etsy listing text: character limits, Amazon's listing rules (contact info, reviews, shipping and Prime, charity promises, "gift" wording, promo phrases, fabric claims, print effects) and well-known trademark names.</td></tr>
+<tr><td><code>get_platform_specs</code></td><td>Current artwork rules per platform and product, with source links and the date checked.</td></tr>
+<tr><td><code>print_size</code></td><td>Pixels, inches and DPI math for print files.</td></tr>
+<tr><td><code>etsy_fees</code></td><td>Etsy fee and profit estimate for US sellers.</td></tr>
+</table>
+<h2>Good to know</h2>
+<ul>
+<li>Checks are measured against published platform rules. They are not a guarantee of approval and not a trademark clearance. Always search key phrases at <a href="https://tmsearch.uspto.gov">USPTO</a>.</li>
+<li>Amazon Merch no longer requires exactly 4500 × 5400 px. Any PNG above 485 × 485 is accepted; 4500 × 5400 is still the recommended working size.</li>
+<li>Files are read in memory to answer the request and never stored. See <a href="/privacy.html">privacy</a>.</li>
+</ul>
+<p><small>POD Preflight is independent and not affiliated with Amazon, Redbubble, Printful, TeePublic or Etsy.</small></p>
+</body></html>

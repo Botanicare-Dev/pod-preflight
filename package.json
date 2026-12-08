@@ -1,0 +1,21 @@
+{
+  "name": "pod-preflight",
+  "version": "1.0.1",
+  "description": "Free remote MCP server that preflights print-on-demand artwork and listings (Amazon Merch on Demand, Redbubble, Printful, TeePublic, Etsy).",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "stats": "node scripts/stats.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "2.9.0",
+    "@vercel/functions": "3.12.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Botanicare-Dev/pod-preflight.git"
+  },
+  "homepage": "https://pod-preflight.vercel.app"
+}
